@@ -1,48 +1,56 @@
 import { useState } from "react";
+import "../styles/SkillsList.css";
+
 function SkillsList() {
+  const [showSkills, setShowSkills] = useState(true);
 
-    const [showSkills, setshowSkills] = useState(true);
+  const skills = [
+    {
+      id: 1,
+      name: "React",
+      level: "Advanced",
+    },
+    {
+      id: 2,
+      name: "Node.js",
+      level: "Intermediate",
+    },
+    {
+      id: 3,
+      name: "Python",
+      level: "Advanced",
+    },
+  ];
 
-    const skills = [
-        {
-            id: 1,
-            name: "React.js",
-            level: "Advanced"
-        },
-        {
-            id: 2,
-            name: "Node.js",
-            level: "Intermediate"
-        },
-        {
-            id: 3,
-            name: "HTML",
-            level: "Advanced"
-        },
-        {
-            id: 4,
-            name: "CSS",
-            level: "Advanced"
+  return (
+    <div className="skills-container">
+      <h2 className="skills-title">
+        Developer Skills
+      </h2>
+
+      {showSkills &&
+        skills.map((skill) => (
+          <div
+            key={skill.id}
+            className="skill-item"
+          >
+            <span>{skill.name}</span>
+            <span>{skill.level}</span>
+          </div>
+        ))}
+
+      <button
+        className="toggle-button"
+        onClick={() =>
+          setShowSkills(!showSkills)
         }
-    ];
-
-    return (
-        <div>
-            <h2> Developer Skills</h2>
-
-            {skills.map((skill) => (
-                <p key={skill.id}>
-                    {skill.name} - {skill.level}</p>
-            ))}
-
-            <button
-            onclick={() => setshowSkills(!setshowSkills)}
-            >
-                {showSkills ? "Hide Skills" : "Show Skills"}
-            </button>
-
-        </div>
-    );
+      >
+        {showSkills
+          ? "Hide Skills"
+          : "Show Skills"}
+      </button>
+    </div>
+  );
 }
 
 export default SkillsList;
