@@ -1,4 +1,7 @@
+import { useState } from "react";
 function SkillsList() {
+
+    const [showSkills, setshowSkills] = useState(true);
 
     const skills = [
         {
@@ -31,6 +34,13 @@ function SkillsList() {
                 <p key={skill.id}>
                     {skill.name} - {skill.level}</p>
             ))}
+
+            <button
+            onclick={() => setshowSkills(!setshowSkills)}
+            >
+                {showSkills ? "Hide Skills" : "Show Skills"}
+            </button>
+
         </div>
     );
 }
