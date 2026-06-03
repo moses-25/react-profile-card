@@ -1,3 +1,4 @@
+import CertificationList from "./components/CertificationList";
 import ProfileCard from "./components/profileCard";
 import SkillsList from "./components/SkillsList";
 
@@ -11,6 +12,7 @@ function App() {
                     role="Full stack Software Developer"
                 />
                 <SkillsList />
+                <CertificationList/>
             </div>
         </>
     );
